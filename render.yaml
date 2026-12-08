@@ -1,0 +1,35 @@
+# Render Blueprint: Python web service on the FREE plan.
+services:
+  - type: web
+    name: careermatch-ai
+    runtime: python
+    plan: free
+    region: frankfurt          # change to the region closest to your users
+    branch: main
+    autoDeploy: true           # redeploy on every push to GitHub
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: LLM_PROVIDER
+        value: auto
+      - key: OPENROUTER_API_KEY
+        sync: false            # you enter this in the Render dashboard; never commit it
+      - key: OPENROUTER_AUTO_FREE_MODEL
+        value: openrouter/free
+      - key: APP_ACCESS_CODE
+        sync: false            # optional: restrict early testing
+      - key: MAX_JOB_CHARS
+        value: "12000"
+      - key: MAX_CV_CHARS
+        value: "15000"
+      - key: MAX_OUTPUT_TOKENS
+        value: "2500"
+      - key: MAX_CONCURRENT_ANALYSES
+        value: "2"
+      - key: RATE_LIMIT_PER_CLIENT
+        value: "3"
+      - key: GLOBAL_RATE_LIMIT_PER_HOUR
+        value: "40"
